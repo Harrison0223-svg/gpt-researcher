@@ -23,6 +23,7 @@ def get_retriever(retriever: str):
         The retriever class if found, None otherwise.
 
     Supported retrievers:
+        - anysearch: AnySearch search API (optional authentication)
         - google: Google Custom Search
         - searx: SearX search engine
         - searchapi: SearchAPI service
@@ -48,6 +49,10 @@ def get_retriever(retriever: str):
     ``gpt_researcher.retrievers`` entry-point group. Built-in names always win.
     """
     match retriever:
+        case "anysearch":
+            from gpt_researcher.retrievers import AnySearchSearch
+
+            return AnySearchSearch
         case "google":
             from gpt_researcher.retrievers import GoogleSearch
 
