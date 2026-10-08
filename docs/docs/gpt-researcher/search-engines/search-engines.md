@@ -30,6 +30,7 @@ RETRIEVER=tavily,openalex,semantic_scholar
 Thanks to our community, we have integrated the following web search engines and research retrievers:
 
 - [Tavily](https://app.tavily.com) - Default
+- [AnySearch](https://anysearch.com/) - Env: `RETRIEVER=anysearch`; optional `ANYSEARCH_API_KEY` - [Setup Guide](./anysearch.md)
 - [Bing](https://www.microsoft.com/en-us/bing/apis/bing-web-search-api) - Env: `RETRIEVER=bing`
 - [Brave Search](https://brave.com/search/api/) - Env: `RETRIEVER=brave` and `BRAVE_API_KEY`
 - [GroundRoute](https://groundroute.ai/) - Env: `RETRIEVER=groundroute` and `GROUNDROUTE_API_KEY`
