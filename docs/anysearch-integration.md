@@ -47,7 +47,7 @@ loop in this retriever. Anonymous concurrency is subject to the service's IP lim
 
 ## Errors and tests
 
-Network errors, the 30-second timeout, non-200 responses (including 429), failed
+Network errors, the 30-second timeout, non-200 responses (including redirects and 429), failed
 envelopes, malformed JSON and invalid result collections return `[]` with a
 warning. No error body, credentials or exception text is logged: anonymous 402
 messages may contain generated credentials. The retriever never auto-registers,
@@ -58,7 +58,18 @@ Tests mock requests and cover
 mapping, anonymous/authenticated headers, overrides, domain filters, vertical
 parameters, limits, HTTP/API/JSON/network errors, credential-safe logs and Extract.
 Registration tests check the built-in exports, factory and environment config,
-including the unchanged default.
+including the unchanged default. The loopback test file exercises the public
+`GPTResearcher.quick_search()` and the search-to-scraper path with a local HTTP
+stub. It uses the private-URL opt-in only inside the tests and does not call a
+live provider. Run it together with the mocked suite:
+
+```sh
+PYTHON_DOTENV_DISABLED=1 GPTR_BLOCK_NETWORK=1 python -m pytest tests/test_anysearch_retriever.py tests/test_anysearch_loopback.py
+```
+
+New upstream search providers use the `gpt_researcher.retrievers` entry-point
+group. This maintenance branch keeps the existing built-in implementation for
+the fork.
 
 For the repository-wide suite, follow `.github/workflows/tests.yml`: warm tiktoken's
 cache, then run the offline suite with `--forked --timeout=60` and the workflow's

@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 import requests
 
 logger = logging.getLogger(__name__)
+_REQUEST_TIMEOUT_SECONDS = 30
 
 
 def _hostname(url):
@@ -44,7 +45,11 @@ class AnySearchSearch:
             headers["Authorization"] = f"Bearer {self.api_key}"
         try:
             response = requests.post(
-                f"{self.api_base}{endpoint}", headers=headers, json=payload, timeout=30
+                f"{self.api_base}{endpoint}",
+                headers=headers,
+                json=payload,
+                timeout=_REQUEST_TIMEOUT_SECONDS,
+                allow_redirects=False,
             )
             if response.status_code != 200:
                 logger.warning("AnySearch %s failed (HTTP %s).", endpoint, response.status_code)

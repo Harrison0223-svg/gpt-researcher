@@ -33,6 +33,7 @@ def test_success_mapping(post):
     ]
     assert post.call_args.kwargs["json"] == {"query": "query", "max_results": 3}
     assert post.call_args.kwargs["timeout"] == 30
+    assert post.call_args.kwargs["allow_redirects"] is False
 
 
 def test_anonymous_without_key(post):
